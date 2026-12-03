@@ -1,0 +1,90 @@
+USE BANKINGDB;
+SELECT * FROM CUSTOMERS;
+SELECT
+FIRSTNAME,
+UPPER(FIRSTNAME) AS UPPERCASENAME
+FROM CUSTOMERS;
+
+SELECT 
+FIRSTNAME,
+LOWER(FIRSTNAME) AS LOWERCASENAME
+FROM CUSTOMERS;
+
+SELECT
+    FIRSTNAME,
+    LENGTH(FIRSTNAME) AS NAMELENGTH
+FROM CUSTOMERS;
+
+SELECT 
+     FIRSTNAME,
+	LEFT(FIRSTNAME,3) AS INITIALS
+FROM CUSTOMERS;
+
+SELECT
+     CONCAT(FIRSTNAME,' - ' , LASTNAME) AS FULLNAME
+FROM CUSTOMERS;
+
+SELECT ROUND(1256.75) AS ROUNDED_VALUE;
+
+SELECT CEIL(1256.25) AS Ceiling_Value;
+
+SELECT FLOOR(1256.75) AS Floor_Value;
+
+SELECT ABS(-2500) AS Absolute_Value;
+
+SELECT MOD(25,4) AS Remainder;
+
+select * from customers;
+
+SELECT CURDATE(); 
+
+SELECT NOW();
+
+SELECT
+CustomerID,
+YEAR(DateOfBirth) AS BirthYear
+FROM customers;
+
+SELECT
+CustomerID,
+MONTH(DateOfBirth) AS BirthMonth
+FROM customers;
+
+SELECT
+CustomerID,
+DATEDIFF(CURDATE(),DateOfBirth) AS Days
+FROM customers;
+
+SELECT
+    FirstName,
+    DateOfBirth,
+    IF(YEAR(DateOfBirth) <= 1995,
+       'Adult',
+       'Young') AS Category
+FROM Customers;
+
+SELECT
+    FirstName,
+    IFNULL(Phone, 'Not Available') AS PhoneNumber
+FROM Customers;
+
+SELECT GREATEST(
+'2000-05-23',
+'2003-04-23',
+'2005-07-18',
+'2024-04-29'
+) AS LatestBirthDate;
+
+SELECT LEAST(
+'2000-05-23',
+'2003-04-23',
+'2005-07-18',
+'2024-04-29'
+) AS EarliestBirthDate;
+
+SELECT
+    FirstName,
+    NULLIF(FirstName,'ISWARYA') AS Result
+FROM Customers;
+
+
